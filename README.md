@@ -1,20 +1,21 @@
-# Replication and Matching Extension
+# PS 530 Final Project: Replication and Matching Extension
 
-This repository contains the R scripts and supporting files for the final project in PS 530.
+This repository contains the R scripts and supporting materials for my final project in PS 530. The project examines the relationship between border hardening and torture by border and immigration officials, building on Pauselli and Simmons (2026).
 
-The project examines the relationship between border hardening and torture by border and immigration officials, building on Pauselli and Simmons (2026).
+The project consists of two separate analyses: (1) a replication of selected analyses from the original study and (2) an independent matching extension.
 
 ## Repository Contents
 
-- `replication.R`: Replication of selected OLS models from Table 2 and instrumental variables models from Table 3 of Pauselli and Simmons (2026).
-- `matching_extension.R`: Independent Mahalanobis distance matching extension. This script loads the saved matching results and conducts outcome comparisons, covariate balance assessment, paired t-tests, and cluster-robust inference.
-- `matching_results.rds`: Saved matching objects used by `matching_extension.R`.
-- `master_df.rds`: Country-year dataset required to run `replication.R`.
-- `README.md`: Instructions for running the analyses.
+- `replication.R`: Replicates selected ordinary least squares (OLS) models from Table 2 and instrumental variables (IV) models from Table 3 of Pauselli and Simmons (2026).
+- `matching_extension.R`: Conducts outcome comparisons and post-matching analyses using saved Mahalanobis distance matching results.
+- `matching_results.rds`: Contains the saved matching objects used by `matching_extension.R`.
+- `README.md`: Provides an overview of the project and instructions for running the analyses.
+
+**Note on the replication data:** The dataset `master_df.rds`, which is required to run `replication.R`, is not included in this repository. Users must obtain this file from the original authors' replication package and place it in the same working directory as `replication.R`.
 
 ## Requirements
 
-The analyses were conducted in R. The following packages are required:
+The analyses were conducted using R. The following packages are required:
 
 - `fixest`
 - `modelsummary`
@@ -25,44 +26,57 @@ The analyses were conducted in R. The following packages are required:
 - `sandwich`
 - `lmtest`
 
-Install any missing packages using `install.packages()`.
+Install any packages that are not already available in your R environment using:
 
-## How to Run
+```r
+install.packages(c(
+  "fixest",
+  "modelsummary",
+  "dplyr",
+  "tidyr",
+  "ggplot2",
+  "knitr",
+  "sandwich",
+  "lmtest"
+))
+```
+
+## How to Run the Analyses
 
 ### 1. Replication Analysis
 
-Place `master_df.rds` in the working directory containing `replication.R`.
+First, obtain `master_df.rds` from the original authors' replication package. Place `master_df.rds` and `replication.R` in the same working directory.
 
-Run:
+Then, run the following command in R:
 
 ```r
 source("replication.R")
 ```
 
-The script estimates selected OLS and IV models and produces HTML regression tables.
+The script estimates the selected OLS and IV models and produces HTML regression tables.
 
 ### 2. Matching Extension
 
-Place `matching_results.rds` in the working directory containing `matching_extension.R`.
+The matching extension uses the saved matching objects provided in `matching_results.rds`. Place `matching_results.rds` and `matching_extension.R` in the same working directory.
 
-Run:
+Then, run:
 
 ```r
 source("matching_extension.R")
 ```
 
-The script reports matched sample sizes, covariate balance, outcome comparisons, paired t-test results, and cluster-robust estimates. It also exports the matching balance and outcome summary tables as CSV files.
+The script reports the matched sample size, assesses covariate balance before and after matching, compares outcomes between matched units, and conducts paired t-tests and cluster-robust inference. It also exports the covariate balance and outcome comparison tables as CSV files.
 
-**Note:** The matching extension script uses saved matching objects from the original analysis session. It does not independently reconstruct the initial risk sets or rerun the matching algorithm from the raw dataset.
+**Scope of the matching script:** `matching_extension.R` uses matching objects saved from the original analysis session. It does not independently reconstruct the initial risk sets or rerun the matching algorithm from the raw dataset.
 
 ## Research Design
 
-The project consists of two separate analyses:
+The project presents two analytically separate components:
 
-1. Replication of the original OLS and instrumental variables analyses.
-2. An independent Mahalanobis distance matching extension.
+1. **Replication:** Reproduces selected OLS and IV analyses from Pauselli and Simmons (2026), following the original study's research design.
+2. **Matching extension:** Conducts an independent Mahalanobis distance matching analysis to compare matched units.
 
-The matching extension is conducted separately from the original instrumental variables analysis.
+The matching extension is separate from the original IV analysis and does not combine matching with the original instrumental variables design.
 
 ## Reference
 
